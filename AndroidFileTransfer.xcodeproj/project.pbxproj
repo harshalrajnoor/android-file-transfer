@@ -1,0 +1,469 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		DA47649F07F31FB474676A5F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5179CC507784BECC68BB9DEF /* Assets.xcassets */; };
+		482A4C6B77535E7B7E727E52 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 524D680B7505B561FC177C1C /* AppIcon.icon */; };
+		5617E3843CD72EE7ADC1A804 /* AndroidFileTransferApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B2BD17A2AB12A34F536815A /* AndroidFileTransferApp.swift */; };
+		29FE031FD448815E5F89B744 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D7622B14718DCD9EB41C4FB /* AppState.swift */; };
+		73B7FA71814118740D7CB8BB /* ADBDevice.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3713F156268D335DFCA5112 /* ADBDevice.swift */; };
+		358A155A3A9DF9DCC8EB25AD /* AndroidFileItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27AFCB5CB0DDA5A883B1E46F /* AndroidFileItem.swift */; };
+		F4A3832CF81D3BF4A73860E9 /* MDNSService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03643869BD3FDC9BA112E793 /* MDNSService.swift */; };
+		E373C2FC4A7D5EB99EE7ADA0 /* TransferTask.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAB678A978BFF64D13B76882 /* TransferTask.swift */; };
+		0E1B253FADD81772F937E0BA /* ADBCommandRunner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 875410BA471DEF05CA23AA72 /* ADBCommandRunner.swift */; };
+		FC4E205370D7C373756A53A3 /* ADBParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 062F91F14811BB00B57D2C2A /* ADBParser.swift */; };
+		531255D4AD86A3F9484A6799 /* ADBClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DDB13E99E92CD0490794D96 /* ADBClient.swift */; };
+		35C95A45D4393A6B86691EF0 /* TransferManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9C829305BEF40240DA1DF16 /* TransferManager.swift */; };
+		A02669D288F2403267EE3CC7 /* ClipboardManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBEC25E4FFD4FD502DC0ED5E /* ClipboardManager.swift */; };
+		83080DE095A0202D5A3EE0D6 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD5C546981FA56338E7A3AE4 /* ContentView.swift */; };
+		ADD9B12F0008A7BE2D622782 /* SidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BC6D9A9EE343917720572AD /* SidebarView.swift */; };
+		301A338D69A91BD2DEC43D6C /* FileBrowserView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01E8767E460C352AC837A14A /* FileBrowserView.swift */; };
+		3ADEAD365E0B19F67ED30045 /* FileListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37FD84C3EAADF41933F2A1E5 /* FileListView.swift */; };
+		61CF4A4C05DB41D4237AFE66 /* BreadcrumbBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10A0ECF64DCA9848B3101D6 /* BreadcrumbBar.swift */; };
+		3436A5BD69E427B55446F3A1 /* TransferQueueView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0272A3971B6CCAF7353647C /* TransferQueueView.swift */; };
+		3DF0E39F0C78C4F0E6952554 /* WirelessConnectSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D9F8B7AE65056CFC2FADEB8 /* WirelessConnectSheet.swift */; };
+		08D62C85EEAABE9895D19821 /* DeviceStatusEmptyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6855AD6923402702EF67863 /* DeviceStatusEmptyView.swift */; };
+		ED0C9F3BFBD7C0F0ACFE2CCE /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E74207B05179B29D567920C /* SettingsView.swift */; };
+		F1F8EE9B5EBE14123B823E31 /* ADBParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7478D10BB0E39AA5F63F52DB /* ADBParserTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		D6F75F0C3049C2FE345E6628 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = EC553E7FBC3AD0AD7AB94BDF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5ED7815AB2455FCF60FEFD77;
+			remoteInfo = AndroidFileTransfer;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		1A6F32E2682EC45348BEEC4B /* AndroidFileTransfer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AndroidFileTransfer.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B42CC25B9081E7C8CDEFDDBC /* AndroidFileTransferTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AndroidFileTransferTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5179CC507784BECC68BB9DEF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		524D680B7505B561FC177C1C /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
+		5AFAF47E5E5D12199A825F0F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		C4BDAAA0E703A0DF3449E64C /* AndroidFileTransfer.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AndroidFileTransfer.entitlements; sourceTree = "<group>"; };
+		7B2BD17A2AB12A34F536815A /* AndroidFileTransferApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AndroidFileTransferApp.swift; sourceTree = "<group>"; };
+		7D7622B14718DCD9EB41C4FB /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		B3713F156268D335DFCA5112 /* ADBDevice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ADBDevice.swift; sourceTree = "<group>"; };
+		27AFCB5CB0DDA5A883B1E46F /* AndroidFileItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AndroidFileItem.swift; sourceTree = "<group>"; };
+		03643869BD3FDC9BA112E793 /* MDNSService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MDNSService.swift; sourceTree = "<group>"; };
+		FAB678A978BFF64D13B76882 /* TransferTask.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransferTask.swift; sourceTree = "<group>"; };
+		875410BA471DEF05CA23AA72 /* ADBCommandRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ADBCommandRunner.swift; sourceTree = "<group>"; };
+		062F91F14811BB00B57D2C2A /* ADBParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ADBParser.swift; sourceTree = "<group>"; };
+		2DDB13E99E92CD0490794D96 /* ADBClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ADBClient.swift; sourceTree = "<group>"; };
+		F9C829305BEF40240DA1DF16 /* TransferManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransferManager.swift; sourceTree = "<group>"; };
+		DBEC25E4FFD4FD502DC0ED5E /* ClipboardManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardManager.swift; sourceTree = "<group>"; };
+		AD5C546981FA56338E7A3AE4 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		2BC6D9A9EE343917720572AD /* SidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarView.swift; sourceTree = "<group>"; };
+		01E8767E460C352AC837A14A /* FileBrowserView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileBrowserView.swift; sourceTree = "<group>"; };
+		37FD84C3EAADF41933F2A1E5 /* FileListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileListView.swift; sourceTree = "<group>"; };
+		C10A0ECF64DCA9848B3101D6 /* BreadcrumbBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreadcrumbBar.swift; sourceTree = "<group>"; };
+		B0272A3971B6CCAF7353647C /* TransferQueueView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransferQueueView.swift; sourceTree = "<group>"; };
+		4D9F8B7AE65056CFC2FADEB8 /* WirelessConnectSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WirelessConnectSheet.swift; sourceTree = "<group>"; };
+		F6855AD6923402702EF67863 /* DeviceStatusEmptyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceStatusEmptyView.swift; sourceTree = "<group>"; };
+		2E74207B05179B29D567920C /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		7478D10BB0E39AA5F63F52DB /* ADBParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ADBParserTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		530A324F9CE2F615DDB7D03E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7A8113BF83C93E883BB07844 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		97A63A01E61FD439E8760B8E = {
+			isa = PBXGroup;
+			children = (
+				DCA2F44E177DFF57EF80D446 /* AndroidFileTransfer */,
+				50238B5CD76EC6DE20EA7CFF /* AndroidFileTransferTests */,
+				61DEB054F32CA5A5B7265A5E /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		61DEB054F32CA5A5B7265A5E /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				1A6F32E2682EC45348BEEC4B /* AndroidFileTransfer.app */,
+				B42CC25B9081E7C8CDEFDDBC /* AndroidFileTransferTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		DCA2F44E177DFF57EF80D446 /* AndroidFileTransfer */ = {
+			isa = PBXGroup;
+			children = (
+				9DB3356ABB1C9EC6FD00FCCB /* App */,
+				DE2688C5F9EAE45CA702E3C6 /* Models */,
+				45B33A8119B19D4F563F96DC /* Services */,
+				D09DA60BBBBE3E1AA64393E3 /* Views */,
+				5179CC507784BECC68BB9DEF /* Assets.xcassets */,
+				524D680B7505B561FC177C1C /* AppIcon.icon */,
+				5AFAF47E5E5D12199A825F0F /* Info.plist */,
+				C4BDAAA0E703A0DF3449E64C /* AndroidFileTransfer.entitlements */,
+			);
+			path = AndroidFileTransfer;
+			sourceTree = "<group>";
+		};
+		9DB3356ABB1C9EC6FD00FCCB /* App */ = {
+			isa = PBXGroup;
+			children = (
+				7B2BD17A2AB12A34F536815A /* AndroidFileTransferApp.swift */,
+				7D7622B14718DCD9EB41C4FB /* AppState.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		DE2688C5F9EAE45CA702E3C6 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				B3713F156268D335DFCA5112 /* ADBDevice.swift */,
+				27AFCB5CB0DDA5A883B1E46F /* AndroidFileItem.swift */,
+				03643869BD3FDC9BA112E793 /* MDNSService.swift */,
+				FAB678A978BFF64D13B76882 /* TransferTask.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		45B33A8119B19D4F563F96DC /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				875410BA471DEF05CA23AA72 /* ADBCommandRunner.swift */,
+				062F91F14811BB00B57D2C2A /* ADBParser.swift */,
+				2DDB13E99E92CD0490794D96 /* ADBClient.swift */,
+				F9C829305BEF40240DA1DF16 /* TransferManager.swift */,
+				DBEC25E4FFD4FD502DC0ED5E /* ClipboardManager.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		D09DA60BBBBE3E1AA64393E3 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				AD5C546981FA56338E7A3AE4 /* ContentView.swift */,
+				2BC6D9A9EE343917720572AD /* SidebarView.swift */,
+				01E8767E460C352AC837A14A /* FileBrowserView.swift */,
+				37FD84C3EAADF41933F2A1E5 /* FileListView.swift */,
+				C10A0ECF64DCA9848B3101D6 /* BreadcrumbBar.swift */,
+				B0272A3971B6CCAF7353647C /* TransferQueueView.swift */,
+				4D9F8B7AE65056CFC2FADEB8 /* WirelessConnectSheet.swift */,
+				F6855AD6923402702EF67863 /* DeviceStatusEmptyView.swift */,
+				2E74207B05179B29D567920C /* SettingsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		50238B5CD76EC6DE20EA7CFF /* AndroidFileTransferTests */ = {
+			isa = PBXGroup;
+			children = (
+				7478D10BB0E39AA5F63F52DB /* ADBParserTests.swift */,
+			);
+			path = AndroidFileTransferTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5ED7815AB2455FCF60FEFD77 /* AndroidFileTransfer */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8180A9CEDD7284F0311A812E /* Build configuration list for PBXNativeTarget "AndroidFileTransfer" */;
+			buildPhases = (
+				564846E725EEC42EFF051820 /* Sources */,
+				530A324F9CE2F615DDB7D03E /* Frameworks */,
+				8F1A79EE4889B558BDE9E01E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AndroidFileTransfer;
+			productName = AndroidFileTransfer;
+			productReference = 1A6F32E2682EC45348BEEC4B /* AndroidFileTransfer.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A0AC4424E7719CC1E51A7727 /* AndroidFileTransferTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0BB8444FFA2DAB889BE62B5B /* Build configuration list for PBXNativeTarget "AndroidFileTransferTests" */;
+			buildPhases = (
+				13FDB65E91F6310E49824A5B /* Sources */,
+				7A8113BF83C93E883BB07844 /* Frameworks */,
+				3CA98A10535F04DF1E0CB022 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				90565AC8C25F666E3335C061 /* PBXTargetDependency */,
+			);
+			name = AndroidFileTransferTests;
+			productName = AndroidFileTransferTests;
+			productReference = B42CC25B9081E7C8CDEFDDBC /* AndroidFileTransferTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		EC553E7FBC3AD0AD7AB94BDF /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					5ED7815AB2455FCF60FEFD77 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					A0AC4424E7719CC1E51A7727 = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = 5ED7815AB2455FCF60FEFD77;
+					};
+				};
+			};
+			buildConfigurationList = 5697C405E9956B19BFA55778 /* Build configuration list for PBXProject "AndroidFileTransfer" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 97A63A01E61FD439E8760B8E;
+			productRefGroup = 61DEB054F32CA5A5B7265A5E /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				5ED7815AB2455FCF60FEFD77 /* AndroidFileTransfer */,
+				A0AC4424E7719CC1E51A7727 /* AndroidFileTransferTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		8F1A79EE4889B558BDE9E01E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DA47649F07F31FB474676A5F /* Assets.xcassets in Resources */,
+				482A4C6B77535E7B7E727E52 /* AppIcon.icon in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3CA98A10535F04DF1E0CB022 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		564846E725EEC42EFF051820 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5617E3843CD72EE7ADC1A804 /* AndroidFileTransferApp.swift in Sources */,
+				29FE031FD448815E5F89B744 /* AppState.swift in Sources */,
+				73B7FA71814118740D7CB8BB /* ADBDevice.swift in Sources */,
+				358A155A3A9DF9DCC8EB25AD /* AndroidFileItem.swift in Sources */,
+				F4A3832CF81D3BF4A73860E9 /* MDNSService.swift in Sources */,
+				E373C2FC4A7D5EB99EE7ADA0 /* TransferTask.swift in Sources */,
+				0E1B253FADD81772F937E0BA /* ADBCommandRunner.swift in Sources */,
+				FC4E205370D7C373756A53A3 /* ADBParser.swift in Sources */,
+				531255D4AD86A3F9484A6799 /* ADBClient.swift in Sources */,
+				35C95A45D4393A6B86691EF0 /* TransferManager.swift in Sources */,
+				A02669D288F2403267EE3CC7 /* ClipboardManager.swift in Sources */,
+				83080DE095A0202D5A3EE0D6 /* ContentView.swift in Sources */,
+				ADD9B12F0008A7BE2D622782 /* SidebarView.swift in Sources */,
+				301A338D69A91BD2DEC43D6C /* FileBrowserView.swift in Sources */,
+				3ADEAD365E0B19F67ED30045 /* FileListView.swift in Sources */,
+				61CF4A4C05DB41D4237AFE66 /* BreadcrumbBar.swift in Sources */,
+				3436A5BD69E427B55446F3A1 /* TransferQueueView.swift in Sources */,
+				3DF0E39F0C78C4F0E6952554 /* WirelessConnectSheet.swift in Sources */,
+				08D62C85EEAABE9895D19821 /* DeviceStatusEmptyView.swift in Sources */,
+				ED0C9F3BFBD7C0F0ACFE2CCE /* SettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		13FDB65E91F6310E49824A5B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F1F8EE9B5EBE14123B823E31 /* ADBParserTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		90565AC8C25F666E3335C061 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5ED7815AB2455FCF60FEFD77 /* AndroidFileTransfer */;
+			targetProxy = D6F75F0C3049C2FE345E6628 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		E63D764F722122AE48FF2932 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		2C04F0F9CFE08D881E1B8347 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		AF8FCA3F132231AF1425D9C4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = AndroidFileTransfer/AndroidFileTransfer.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = AndroidFileTransfer/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.local.AndroidFileTransfer;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		470FFC60F975173AA0B1D85E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = AndroidFileTransfer/AndroidFileTransfer.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = AndroidFileTransfer/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.local.AndroidFileTransfer;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+		07845B9A7AF1623557FDD8B0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.local.AndroidFileTransferTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AndroidFileTransfer.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/AndroidFileTransfer";
+			};
+			name = Debug;
+		};
+		B93C9450DF20947DF7EA57C7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.local.AndroidFileTransferTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AndroidFileTransfer.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/AndroidFileTransfer";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		5697C405E9956B19BFA55778 /* Build configuration list for PBXProject "AndroidFileTransfer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E63D764F722122AE48FF2932 /* Debug */,
+				2C04F0F9CFE08D881E1B8347 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8180A9CEDD7284F0311A812E /* Build configuration list for PBXNativeTarget "AndroidFileTransfer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AF8FCA3F132231AF1425D9C4 /* Debug */,
+				470FFC60F975173AA0B1D85E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		0BB8444FFA2DAB889BE62B5B /* Build configuration list for PBXNativeTarget "AndroidFileTransferTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				07845B9A7AF1623557FDD8B0 /* Debug */,
+				B93C9450DF20947DF7EA57C7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = EC553E7FBC3AD0AD7AB94BDF /* Project object */;
+}
