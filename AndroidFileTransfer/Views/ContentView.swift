@@ -73,6 +73,16 @@ struct ContentView: View {
         .sheet(isPresented: $appState.isTransfersSheetVisible) {
             TransferQueueSheet(appState: appState)
         }
+        .sheet(
+            isPresented: Binding(
+                get: { appState.previewingItem != nil },
+                set: { if !$0 { appState.previewingItem = nil } }
+            )
+        ) {
+            if let item = appState.previewingItem {
+                FilePreviewModalView(appState: appState, item: item)
+            }
+        }
         .alert("New Folder", isPresented: $appState.isNewFolderAlertPresented) {
             TextField("Folder Name", text: $appState.newFolderName)
             Button("Cancel", role: .cancel) {}

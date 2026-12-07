@@ -5,12 +5,17 @@ struct FileListView: View {
     @Bindable var appState: AppState
 
     var body: some View {
-        Table(of: AndroidFileItem.self, selection: $appState.selectedItemIDs) {
-            TableColumn("Name") { item in
+        Table(of: AndroidFileItem.self, selection: $appState.selectedItemIDs, sortOrder: $appState.tableSortOrder) {
+            TableColumn("Name", value: \.name) { item in
                 HStack(spacing: 8) {
-                    Image(systemName: item.symbolName)
-                        .foregroundStyle(item.isDirectory ? Color.accentColor : Color.secondary)
-                        .frame(width: 18)
+                    FileThumbnailView(
+                        item: item,
+                        appState: appState,
+                        size: CGSize(width: 22, height: 22),
+                        cornerRadius: 4,
+                        showTextThumbnails: false,
+                        symbolFontSize: 14
+                    )
                     Text(item.name)
                         .lineLimit(1)
                     if let target = item.symlinkTarget {
@@ -27,14 +32,14 @@ struct FileListView: View {
             }
             .width(min: 220, ideal: 340)
 
-            TableColumn("Date Modified") { item in
+            TableColumn("Date Modified", value: \.sortableModifiedDate) { item in
                 Text(item.modifiedDate.map { Self.dateFormatter.string(from: $0) } ?? "--")
                     .foregroundStyle(.secondary)
                     .font(.callout)
             }
             .width(min: 130, ideal: 165)
 
-            TableColumn("Size") { item in
+            TableColumn("Size", value: \.sortableSize) { item in
                 Text(item.formattedSize)
                     .foregroundStyle(.secondary)
                     .font(.callout.monospacedDigit())
@@ -42,7 +47,7 @@ struct FileListView: View {
             }
             .width(min: 75, ideal: 95)
 
-            TableColumn("Kind") { item in
+            TableColumn("Kind", value: \.kindDescription) { item in
                 Text(item.kindDescription)
                     .foregroundStyle(.secondary)
                     .font(.callout)
@@ -62,8 +67,14 @@ struct FileListView: View {
                 Button("Paste from Mac (⌘V)") {
                     appState.pasteFromClipboard()
                 }
+                Button("Clear Mac Clipboard") {
+                    appState.clearMacClipboard()
+                }
                 Button("New Folder...") {
                     appState.promptNewFolder()
+                }
+                Menu("Sort By") {
+                    SortMenuContent(appState: appState)
                 }
                 Button("Refresh") {
                     Task { await appState.refreshCurrentDirectory() }
@@ -97,7 +108,7 @@ struct FileGridView: View {
     @Bindable var appState: AppState
 
     private let columns = [
-        GridItem(.adaptive(minimum: 112, maximum: 136), spacing: 14)
+        GridItem(.adaptive(minimum: 118, maximum: 144), spacing: 14)
     ]
 
     var body: some View {
@@ -106,10 +117,14 @@ struct FileGridView: View {
                 ForEach(appState.displayedItems) { item in
                     let isSelected = appState.selectedItemIDs.contains(item.id)
                     VStack(spacing: 8) {
-                        Image(systemName: item.symbolName)
-                            .font(.system(size: 36))
-                            .foregroundStyle(item.isDirectory ? Color.accentColor : Color.secondary)
-                            .frame(height: 44)
+                        FileThumbnailView(
+                            item: item,
+                            appState: appState,
+                            size: CGSize(width: 92, height: 70),
+                            cornerRadius: 7,
+                            showTextThumbnails: true,
+                            symbolFontSize: 36
+                        )
 
                         Text(item.name)
                             .font(.caption)
@@ -161,8 +176,14 @@ struct FileGridView: View {
             Button("Paste from Mac (⌘V)") {
                 appState.pasteFromClipboard()
             }
+            Button("Clear Mac Clipboard") {
+                appState.clearMacClipboard()
+            }
             Button("New Folder...") {
                 appState.promptNewFolder()
+            }
+            Menu("Sort By") {
+                SortMenuContent(appState: appState)
             }
             Button("Refresh") {
                 Task { await appState.refreshCurrentDirectory() }
@@ -181,8 +202,13 @@ struct FileItemContextMenu: View {
     let item: AndroidFileItem
 
     var body: some View {
-        Button(item.isDirectory ? "Open Folder" : "Open / Preview on Mac") {
+        Button(item.isDirectory ? "Open Folder" : "Preview in App") {
             appState.openItem(item)
+        }
+        if !item.isDirectory {
+            Button("Open in External App...") {
+                Task { await appState.previewItemOnMac(item) }
+            }
         }
         Divider()
         Button("Copy to Clipboard (⌘C)") {

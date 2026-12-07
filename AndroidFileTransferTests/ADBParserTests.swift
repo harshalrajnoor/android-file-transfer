@@ -93,4 +93,146 @@ final class ADBParserTests: XCTestCase {
         XCTAssertEqual(ADBParser.parentPath(of: "/sdcard"), "/")
         XCTAssertEqual(ADBParser.parseProgressPercentage(from: "[ 64%] /sdcard/video.mp4") ?? -1, 0.64, accuracy: 0.001)
     }
+
+    func testFileItemPreviewCategoriesAndThumbnailSupport() {
+        let photo = AndroidFileItem(
+            name: "photo.HEIC",
+            path: "/sdcard/DCIM/photo.HEIC",
+            isDirectory: false,
+            isSymlink: false,
+            symlinkTarget: nil,
+            size: 1024,
+            modifiedDate: nil,
+            permissions: "-rw-r--r--"
+        )
+        XCTAssertEqual(photo.previewCategory, .image)
+        XCTAssertTrue(photo.supportsInlineThumbnail)
+
+        let pdf = AndroidFileItem(
+            name: "doc.pdf",
+            path: "/sdcard/Download/doc.pdf",
+            isDirectory: false,
+            isSymlink: false,
+            symlinkTarget: nil,
+            size: 2048,
+            modifiedDate: nil,
+            permissions: "-rw-r--r--"
+        )
+        XCTAssertEqual(pdf.previewCategory, .pdf)
+        XCTAssertTrue(pdf.supportsInlineThumbnail)
+
+        let video = AndroidFileItem(
+            name: "20260718_164719.mp4",
+            path: "/sdcard/DCIM/Camera/20260718_164719.mp4",
+            isDirectory: false,
+            isSymlink: false,
+            symlinkTarget: nil,
+            size: 55_000_000,
+            modifiedDate: nil,
+            permissions: "-rw-rw----"
+        )
+        XCTAssertEqual(video.previewCategory, .video)
+        XCTAssertTrue(video.supportsInlineThumbnail)
+
+        let log = AndroidFileItem(
+            name: "app.log",
+            path: "/sdcard/app.log",
+            isDirectory: false,
+            isSymlink: false,
+            symlinkTarget: nil,
+            size: 512,
+            modifiedDate: nil,
+            permissions: "-rw-r--r--"
+        )
+        XCTAssertEqual(log.previewCategory, .text)
+        XCTAssertTrue(log.supportsInlineThumbnail)
+
+        let apk = AndroidFileItem(
+            name: "release.apk",
+            path: "/sdcard/Download/release.apk",
+            isDirectory: false,
+            isSymlink: false,
+            symlinkTarget: nil,
+            size: 4096,
+            modifiedDate: nil,
+            permissions: "-rw-r--r--"
+        )
+        XCTAssertEqual(apk.previewCategory, .other)
+        XCTAssertFalse(apk.supportsInlineThumbnail)
+
+        let folder = AndroidFileItem(
+            name: "DCIM",
+            path: "/sdcard/DCIM",
+            isDirectory: true,
+            isSymlink: false,
+            symlinkTarget: nil,
+            size: 4096,
+            modifiedDate: nil,
+            permissions: "drwxr-xr-x"
+        )
+        XCTAssertEqual(folder.previewCategory, .other)
+        XCTAssertFalse(folder.supportsInlineThumbnail)
+    }
+
+    @MainActor
+    func testClearMacClipboardResetsPasteboardAndStagedState() {
+        let manager = ClipboardManager()
+        let tempURL = FileManager.default.temporaryDirectory.appendingPathComponent("test-\(UUID().uuidString).txt")
+        FileManager.default.createFile(atPath: tempURL.path, contents: Data("hello".utf8))
+        defer { try? FileManager.default.removeItem(at: tempURL) }
+
+        manager.publishPulledFilesToPasteboard(
+            localURLs: [tempURL],
+            sourceSerial: "SERIAL123",
+            sourceRemotePaths: ["/sdcard/test.txt"]
+        )
+        XCTAssertNotNil(manager.activeInternalAndroidSelection())
+        XCTAssertFalse(manager.readLocalFileURLsFromPasteboard().isEmpty)
+
+        manager.clearMacClipboard()
+        XCTAssertNil(manager.activeInternalAndroidSelection())
+        XCTAssertNil(manager.stagedClipboard)
+        XCTAssertTrue(manager.readLocalFileURLsFromPasteboard().isEmpty)
+        XCTAssertTrue(NSPasteboard.general.pasteboardItems?.isEmpty ?? true)
+    }
+
+    @MainActor
+    func testAppStateSortingByDateSizeKindExtensionAndFoldersOnTop() {
+        let state = AppState()
+        let t1 = Date(timeIntervalSince1970: 1_000)
+        let t2 = Date(timeIntervalSince1970: 2_000)
+        let t3 = Date(timeIntervalSince1970: 3_000)
+
+        let folder = AndroidFileItem(name: "ZFolder", path: "/sdcard/ZFolder", isDirectory: true, isSymlink: false, symlinkTarget: nil, size: 4096, modifiedDate: t1, permissions: "drwxr-xr-x")
+        let smallNew = AndroidFileItem(name: "alpha.txt", path: "/sdcard/alpha.txt", isDirectory: false, isSymlink: false, symlinkTarget: nil, size: 100, modifiedDate: t3, permissions: "-rw-r--r--")
+        let bigOld = AndroidFileItem(name: "beta.jpg", path: "/sdcard/beta.jpg", isDirectory: false, isSymlink: false, symlinkTarget: nil, size: 5000, modifiedDate: t2, permissions: "-rw-r--r--")
+
+        state.rawItems = [bigOld, smallNew, folder]
+
+        // Default: Name ascending with folders on top
+        XCTAssertEqual(state.displayedItems.map(\.name), ["ZFolder", "alpha.txt", "beta.jpg"])
+
+        // Date Modified defaults to Newest First (folders still on top when keepFoldersOnTop == true)
+        state.setSort(field: .modified)
+        XCTAssertEqual(state.sortField, .modified)
+        XCTAssertFalse(state.sortAscending)
+        XCTAssertEqual(state.displayedItems.map(\.name), ["ZFolder", "alpha.txt", "beta.jpg"])
+
+        // Toggle Date Modified -> Oldest First; disable keepFoldersOnTop -> folder sorts by t1 first too
+        state.setSort(field: .modified)
+        XCTAssertTrue(state.sortAscending)
+        state.keepFoldersOnTop = false
+        XCTAssertEqual(state.displayedItems.map(\.name), ["ZFolder", "beta.jpg", "alpha.txt"])
+
+        // Size defaults to Largest First
+        state.keepFoldersOnTop = true
+        state.setSort(field: .size)
+        XCTAssertFalse(state.sortAscending)
+        XCTAssertEqual(state.displayedItems.map(\.name), ["ZFolder", "beta.jpg", "alpha.txt"])
+
+        // File Extension ascending (.jpg before .txt)
+        state.setSort(field: .fileExtension)
+        XCTAssertTrue(state.sortAscending)
+        XCTAssertEqual(state.displayedItems.map(\.name), ["ZFolder", "beta.jpg", "alpha.txt"])
+    }
 }

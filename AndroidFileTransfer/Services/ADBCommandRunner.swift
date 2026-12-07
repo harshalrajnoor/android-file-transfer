@@ -37,6 +37,13 @@ struct ADBCommandResult: Sendable {
     }
 }
 
+struct ADBDataResult: Sendable {
+    let exitCode: Int32
+    let data: Data
+    let stderr: String
+    let wasTruncated: Bool
+}
+
 private final class CancellationFlag: @unchecked Sendable {
     private let lock = NSLock()
     private var cancelled = false
@@ -59,10 +66,17 @@ private final class PipeCaptureState: @unchecked Sendable {
     private let lock = NSLock()
     private var stdoutData = Data()
     private var stderrData = Data()
+    private var truncated = false
 
     func setStdout(_ data: Data) {
         lock.lock()
         stdoutData = data
+        lock.unlock()
+    }
+
+    func appendStdout(_ chunk: Data) {
+        lock.lock()
+        stdoutData.append(chunk)
         lock.unlock()
     }
 
@@ -72,12 +86,27 @@ private final class PipeCaptureState: @unchecked Sendable {
         lock.unlock()
     }
 
+    func markTruncated() {
+        lock.lock()
+        truncated = true
+        lock.unlock()
+    }
+
     func snapshot() -> (stdout: String, stderr: String) {
         lock.lock()
         let out = String(data: stdoutData, encoding: .utf8) ?? ""
         let err = String(data: stderrData, encoding: .utf8) ?? ""
         lock.unlock()
         return (out, err)
+    }
+
+    func dataSnapshot() -> (data: Data, stderr: String, wasTruncated: Bool) {
+        lock.lock()
+        let data = stdoutData
+        let err = String(data: stderrData, encoding: .utf8) ?? ""
+        let wasTruncated = truncated
+        lock.unlock()
+        return (data, err, wasTruncated)
     }
 }
 
@@ -197,6 +226,101 @@ actor ADBCommandRunner {
                             stderr: output.stderr
                         )
                         continuation.resume(returning: result)
+                    }
+                }
+
+                do {
+                    try process.run()
+                } catch {
+                    continuation.resume(throwing: error)
+                }
+            }
+        } onCancel: {
+            cancelFlag.cancel()
+            if process.isRunning {
+                process.terminate()
+            }
+        }
+    }
+
+    /// Runs an ADB command and captures raw stdout `Data` (binary-safe, e.g. for `exec-out`).
+    func runData(arguments: [String], maxBytes: Int? = nil) async throws -> ADBDataResult {
+        guard let adbPath = resolveADBPath() else {
+            throw ADBError.adbNotFound
+        }
+
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: adbPath)
+        process.arguments = arguments
+
+        var env = ProcessInfo.processInfo.environment
+        if env["HOME"] == nil {
+            env["HOME"] = FileManager.default.homeDirectoryForCurrentUser.path
+        }
+        process.environment = env
+
+        let stdoutPipe = Pipe()
+        let stderrPipe = Pipe()
+        process.standardOutput = stdoutPipe
+        process.standardError = stderrPipe
+        let cancelFlag = CancellationFlag()
+
+        return try await withTaskCancellationHandler {
+            try await withCheckedThrowingContinuation { continuation in
+                let stdoutQueue = DispatchQueue(label: "com.androidfiletransfer.adb.data.stdout")
+                let stderrQueue = DispatchQueue(label: "com.androidfiletransfer.adb.data.stderr")
+                let capture = PipeCaptureState()
+                let group = DispatchGroup()
+
+                group.enter()
+                stdoutQueue.async {
+                    let handle = stdoutPipe.fileHandleForReading
+                    if let maxBytes {
+                        var total = 0
+                        while total < maxBytes {
+                            let toRead = min(65_536, maxBytes - total)
+                            guard let chunk = try? handle.read(upToCount: toRead), !chunk.isEmpty else {
+                                break
+                            }
+                            capture.appendStdout(chunk)
+                            total += chunk.count
+                        }
+                        if total >= maxBytes {
+                            // Probe 1 more byte to know if stream actually exceeded maxBytes
+                            if let extra = try? handle.read(upToCount: 1), !extra.isEmpty {
+                                capture.markTruncated()
+                            }
+                            if process.isRunning {
+                                process.terminate()
+                            }
+                            try? handle.close()
+                        }
+                    } else {
+                        capture.setStdout(handle.readDataToEndOfFile())
+                    }
+                    group.leave()
+                }
+
+                group.enter()
+                stderrQueue.async {
+                    capture.setStderr(stderrPipe.fileHandleForReading.readDataToEndOfFile())
+                    group.leave()
+                }
+
+                process.terminationHandler = { terminated in
+                    group.notify(queue: DispatchQueue.global(qos: .userInitiated)) {
+                        if cancelFlag.isCancelled {
+                            continuation.resume(throwing: ADBError.cancelled)
+                            return
+                        }
+                        let snapshot = capture.dataSnapshot()
+                        let exitCode = snapshot.wasTruncated ? 0 : terminated.terminationStatus
+                        continuation.resume(returning: ADBDataResult(
+                            exitCode: exitCode,
+                            data: snapshot.data,
+                            stderr: snapshot.stderr,
+                            wasTruncated: snapshot.wasTruncated
+                        ))
                     }
                 }
 

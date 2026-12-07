@@ -22,6 +22,14 @@ struct AndroidFileItem: Identifiable, Hashable, Sendable {
         (name as NSString).pathExtension.lowercased()
     }
 
+    var sortableModifiedDate: Date {
+        modifiedDate ?? .distantPast
+    }
+
+    var sortableSize: Int64 {
+        isDirectory ? -1 : size
+    }
+
     /// True if navigating into this item should enter a directory (either a real directory or a symlink without an extension / pointing to a directory).
     var isNavigableDirectory: Bool {
         isDirectory
@@ -49,12 +57,53 @@ struct AndroidFileItem: Identifiable, Hashable, Sendable {
         return "\(ext.uppercased()) File"
     }
 
+    enum PreviewCategory: Sendable, Equatable {
+        case image
+        case pdf
+        case text
+        case video
+        case audio
+        case other
+    }
+
+    var previewCategory: PreviewCategory {
+        if isDirectory { return .other }
+        switch fileExtension {
+        case "jpg", "jpeg", "png", "gif", "webp", "heic", "heif", "bmp", "tiff", "tif", "ico", "raw", "dng", "arw", "cr2", "nef", "orf", "rw2":
+            return .image
+        case "pdf":
+            return .pdf
+        case "txt", "md", "markdown", "log", "json", "xml", "csv", "tsv", "yaml", "yml",
+             "ini", "conf", "cfg", "properties", "toml", "sh", "bash", "zsh", "py",
+             "swift", "kt", "kts", "java", "js", "jsx", "ts", "tsx", "html", "htm",
+             "css", "sql", "c", "cpp", "h", "hpp", "rs", "go", "rb", "php", "gradle", "env", "svg":
+            return .text
+        case "mp4", "mov", "mkv", "avi", "webm", "m4v", "3gp":
+            return .video
+        case "mp3", "m4a", "flac", "wav", "ogg", "aac", "opus":
+            return .audio
+        default:
+            return .other
+        }
+    }
+
+    /// True if this file can generate an inline thumbnail in the browser without downloading to user storage.
+    var supportsInlineThumbnail: Bool {
+        guard !isDirectory else { return false }
+        switch previewCategory {
+        case .image, .pdf, .text, .video:
+            return true
+        case .audio, .other:
+            return false
+        }
+    }
+
     var symbolName: String {
         if isDirectory {
             return isSymlink ? "folder.badge.gearshape" : "folder.fill"
         }
         switch fileExtension {
-        case "jpg", "jpeg", "png", "gif", "webp", "heic", "heif", "raw", "dng", "svg":
+        case "jpg", "jpeg", "png", "gif", "webp", "heic", "heif", "bmp", "tiff", "tif", "ico", "raw", "dng", "arw", "cr2", "nef", "orf", "rw2", "svg":
             return "photo"
         case "mp4", "mov", "mkv", "avi", "webm", "m4v", "3gp":
             return "film"
@@ -62,7 +111,10 @@ struct AndroidFileItem: Identifiable, Hashable, Sendable {
             return "music.note"
         case "pdf":
             return "doc.richtext"
-        case "txt", "md", "log", "json", "xml", "csv", "yaml", "yml":
+        case "txt", "md", "markdown", "log", "json", "xml", "csv", "tsv", "yaml", "yml",
+             "ini", "conf", "cfg", "properties", "toml", "sh", "bash", "zsh", "py",
+             "swift", "kt", "kts", "java", "js", "jsx", "ts", "tsx", "html", "htm",
+             "css", "sql", "c", "cpp", "h", "hpp", "rs", "go", "rb", "php", "gradle", "env":
             return "doc.text"
         case "zip", "tar", "gz", "bz2", "xz", "7z", "rar":
             return "doc.zipper"

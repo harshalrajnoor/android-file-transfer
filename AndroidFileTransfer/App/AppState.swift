@@ -18,11 +18,42 @@ enum BrowserViewMode: String, CaseIterable, Identifiable {
 
 enum FileSortField: String, CaseIterable, Identifiable {
     case name = "Name"
-    case size = "Size"
     case modified = "Date Modified"
+    case size = "Size"
     case kind = "Kind"
+    case fileExtension = "File Extension"
 
     var id: String { rawValue }
+
+    var symbolName: String {
+        switch self {
+        case .name: return "textformat.abc"
+        case .modified: return "calendar"
+        case .size: return "internaldrive"
+        case .kind: return "doc"
+        case .fileExtension: return "tag"
+        }
+    }
+
+    var defaultAscending: Bool {
+        switch self {
+        case .name, .kind, .fileExtension:
+            return true
+        case .modified, .size:
+            return false
+        }
+    }
+
+    func directionLabel(ascending: Bool) -> String {
+        switch self {
+        case .modified:
+            return ascending ? "Oldest First" : "Newest First"
+        case .size:
+            return ascending ? "Smallest First" : "Largest First"
+        case .name, .kind, .fileExtension:
+            return ascending ? "A → Z" : "Z → A"
+        }
+    }
 }
 
 /// Central observable state for devices, file browser navigation, selection, clipboard, and transfers.
@@ -32,6 +63,7 @@ final class AppState {
     let adbClient = ADBClient()
     let transferManager: TransferManager
     let clipboardManager = ClipboardManager()
+    let thumbnailService: ThumbnailService
 
     // Environment
     var adbPath: String?
@@ -59,6 +91,7 @@ final class AppState {
     // Browser Display Options
     var searchQuery: String = ""
     var showHiddenFiles: Bool = false
+    var keepFoldersOnTop: Bool = true
     var viewMode: BrowserViewMode = .list
     var sortField: FileSortField = .name
     var sortAscending: Bool = true
@@ -66,6 +99,8 @@ final class AppState {
     // UI Feedback & Sheets
     var statusBanner: String?
     var isTransfersSheetVisible = false
+    var previewingItem: AndroidFileItem?
+    var isPreviewPaneVisible = false
     var isNewFolderAlertPresented = false
     var newFolderName: String = ""
     var itemBeingRenamed: AndroidFileItem?
@@ -78,6 +113,7 @@ final class AppState {
 
     init() {
         self.transferManager = TransferManager(adbClient: adbClient)
+        self.thumbnailService = ThumbnailService(adbClient: adbClient)
         self.transferManager.onDirectoryMutated = { [weak self] serial, mutatedDir in
             guard let self else { return }
             if self.selectedDeviceID == serial &&
@@ -104,8 +140,7 @@ final class AppState {
         }
 
         filtered.sort { lhs, rhs in
-            // Keep folders grouped before files when sorting by name/kind
-            if (sortField == .name || sortField == .kind), lhs.isDirectory != rhs.isDirectory {
+            if keepFoldersOnTop, lhs.isDirectory != rhs.isDirectory {
                 return lhs.isDirectory && !rhs.isDirectory
             }
             let result: ComparisonResult
@@ -113,14 +148,14 @@ final class AppState {
             case .name:
                 result = lhs.name.localizedStandardCompare(rhs.name)
             case .size:
-                if lhs.size == rhs.size {
+                if lhs.sortableSize == rhs.sortableSize {
                     result = lhs.name.localizedStandardCompare(rhs.name)
                 } else {
-                    result = lhs.size < rhs.size ? .orderedAscending : .orderedDescending
+                    result = lhs.sortableSize < rhs.sortableSize ? .orderedAscending : .orderedDescending
                 }
             case .modified:
-                let lDate = lhs.modifiedDate ?? .distantPast
-                let rDate = rhs.modifiedDate ?? .distantPast
+                let lDate = lhs.sortableModifiedDate
+                let rDate = rhs.sortableModifiedDate
                 if lDate == rDate {
                     result = lhs.name.localizedStandardCompare(rhs.name)
                 } else {
@@ -129,6 +164,11 @@ final class AppState {
             case .kind:
                 let kindCmp = lhs.kindDescription.localizedStandardCompare(rhs.kindDescription)
                 result = kindCmp == .orderedSame ? lhs.name.localizedStandardCompare(rhs.name) : kindCmp
+            case .fileExtension:
+                let lExt = lhs.isDirectory ? "" : lhs.fileExtension
+                let rExt = rhs.isDirectory ? "" : rhs.fileExtension
+                let extCmp = lExt.localizedStandardCompare(rExt)
+                result = extCmp == .orderedSame ? lhs.name.localizedStandardCompare(rhs.name) : extCmp
             }
             return sortAscending ? (result == .orderedAscending) : (result == .orderedDescending)
         }
@@ -291,6 +331,8 @@ final class AppState {
         if selectedDeviceID == device.id {
             directoryLoadTask?.cancel()
             directoryLoadTask = nil
+            thumbnailService.cancelPendingThumbnails()
+            previewingItem = nil
             isLoadingDirectory = false
             directoryError = nil
             selectedDeviceID = nil
@@ -339,6 +381,7 @@ final class AppState {
 
         let target = ADBParser.normalizePath(path)
         directoryLoadTask?.cancel()
+        thumbnailService.cancelPendingThumbnails()
 
         if recordHistory && target != ADBParser.normalizePath(currentPath) {
             backHistory.append(currentPath)
@@ -406,12 +449,48 @@ final class AppState {
                 if await adbClient.isDirectory(serial: device.serial, path: item.path) {
                     await loadDirectory(item.path, recordHistory: true)
                 } else {
-                    await previewItemOnMac(item)
+                    openInAppPreview(item)
                 }
             }
             return
         }
-        Task { await previewItemOnMac(item) }
+        openInAppPreview(item)
+    }
+
+    func openInAppPreview(_ item: AndroidFileItem) {
+        guard !item.isDirectory else { return }
+        previewingItem = item
+    }
+
+    func toggleQuickPreview() {
+        if previewingItem != nil {
+            previewingItem = nil
+            return
+        }
+        guard selectedItems.count == 1, let item = selectedItems.first, !item.isDirectory else {
+            return
+        }
+        openInAppPreview(item)
+    }
+
+    func stepPreview(by delta: Int) {
+        guard let current = previewingItem else { return }
+        let navigable = displayedItems.filter { !$0.isDirectory }
+        guard let idx = navigable.firstIndex(where: { $0.id == current.id }) else { return }
+        let nextIndex = idx + delta
+        guard navigable.indices.contains(nextIndex) else { return }
+        let nextItem = navigable[nextIndex]
+        previewingItem = nextItem
+        selectedItemIDs = [nextItem.id]
+    }
+
+    var isBlockingModalPresented: Bool {
+        isWirelessSheetPresented
+        || isTransfersSheetVisible
+        || isNewFolderAlertPresented
+        || itemBeingRenamed != nil
+        || isDeleteConfirmPresented
+        || isDisconnectConfirmPresented
     }
 
     func previewItemOnMac(_ item: AndroidFileItem) async {
@@ -614,12 +693,63 @@ final class AppState {
         showBanner("Uploading \(urls.count) dropped item(s)...")
     }
 
+    func clearMacClipboard() {
+        clipboardManager.clearMacClipboard()
+        showBanner("Cleared Mac clipboard.")
+    }
+
     func copySelectedPathsText() {
         let paths = selectedItems.map(\.path).joined(separator: "\n")
         guard !paths.isEmpty else { return }
         NSPasteboard.general.clearContents()
         NSPasteboard.general.setString(paths, forType: .string)
         showBanner("Copied remote path to clipboard.")
+    }
+
+    func setSort(field: FileSortField) {
+        if sortField == field {
+            sortAscending.toggle()
+        } else {
+            sortField = field
+            sortAscending = field.defaultAscending
+        }
+    }
+
+    var tableSortOrder: [KeyPathComparator<AndroidFileItem>] {
+        get {
+            let order: SortOrder = sortAscending ? .forward : .reverse
+            switch sortField {
+            case .name:
+                return [KeyPathComparator(\AndroidFileItem.name, order: order)]
+            case .modified:
+                return [KeyPathComparator(\AndroidFileItem.sortableModifiedDate, order: order)]
+            case .size:
+                return [KeyPathComparator(\AndroidFileItem.sortableSize, order: order)]
+            case .kind:
+                return [KeyPathComparator(\AndroidFileItem.kindDescription, order: order)]
+            case .fileExtension:
+                return [KeyPathComparator(\AndroidFileItem.fileExtension, order: order)]
+            }
+        }
+        set {
+            guard let first = newValue.first else { return }
+            let ascending = (first.order == .forward)
+            switch first.keyPath {
+            case \AndroidFileItem.name:
+                sortField = .name
+            case \AndroidFileItem.sortableModifiedDate:
+                sortField = .modified
+            case \AndroidFileItem.sortableSize:
+                sortField = .size
+            case \AndroidFileItem.kindDescription:
+                sortField = .kind
+            case \AndroidFileItem.fileExtension:
+                sortField = .fileExtension
+            default:
+                return
+            }
+            sortAscending = ascending
+        }
     }
 
     func selectAllDisplayed() {

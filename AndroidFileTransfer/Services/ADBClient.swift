@@ -188,6 +188,21 @@ final class ADBClient: Sendable {
         }
     }
 
+    // MARK: - Streaming Read (Thumbnails & In-App Preview)
+
+    /// Streams raw file bytes directly from the device via `adb exec-out` without creating user downloads.
+    func readFileData(serial: String, remotePath: String, maxBytes: Int? = nil) async throws -> ADBDataResult {
+        let escaped = ADBParser.shellEscape(ADBParser.normalizePath(remotePath))
+        let result = try await runner.runData(
+            arguments: ["-s", serial, "exec-out", "cat \(escaped)"],
+            maxBytes: maxBytes
+        )
+        if result.exitCode != 0 {
+            throw ADBError.commandFailed(exitCode: result.exitCode, message: result.stderr)
+        }
+        return result
+    }
+
     // MARK: - Transfers
 
     func push(

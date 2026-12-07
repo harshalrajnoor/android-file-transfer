@@ -69,6 +69,13 @@ struct AndroidFileTransferApp: App {
                 }
                 .keyboardShortcut(.delete, modifiers: .command)
                 .disabled(isTextInputFocused || appState.selectedItems.isEmpty)
+
+                Divider()
+
+                Button("Clear Mac Clipboard") {
+                    appState.clearMacClipboard()
+                }
+                .keyboardShortcut("x", modifiers: [.command, .shift])
             }
 
             CommandMenu("Device") {
@@ -94,10 +101,49 @@ struct AndroidFileTransferApp: App {
 
                 Divider()
 
+                Button("Preview Selected in App") {
+                    appState.toggleQuickPreview()
+                }
+                .disabled(isTextInputFocused || appState.selectedItems.count != 1 || appState.selectedItems.first?.isDirectory == true)
+
+                Button(appState.isPreviewPaneVisible ? "Hide Preview Pane" : "Show Preview Pane") {
+                    appState.isPreviewPaneVisible.toggle()
+                }
+                .keyboardShortcut("p", modifiers: [.command, .option])
+                .disabled(appState.selectedDevice?.state.isReady != true)
+
                 Button("Show Hidden Files") {
                     appState.showHiddenFiles.toggle()
                 }
                 .keyboardShortcut(".", modifiers: [.command, .shift])
+            }
+
+            CommandMenu("View") {
+                Button("as List") {
+                    appState.viewMode = .list
+                }
+                .keyboardShortcut("1", modifiers: .command)
+
+                Button("as Grid") {
+                    appState.viewMode = .grid
+                }
+                .keyboardShortcut("2", modifiers: .command)
+
+                Divider()
+
+                Menu("Sort By") {
+                    SortMenuContent(appState: appState)
+                }
+
+                Divider()
+
+                Button(appState.showHiddenFiles ? "Hide Hidden Files" : "Show Hidden Files") {
+                    appState.showHiddenFiles.toggle()
+                }
+
+                Button(appState.isPreviewPaneVisible ? "Hide Preview Pane" : "Show Preview Pane") {
+                    appState.isPreviewPaneVisible.toggle()
+                }
             }
         }
 

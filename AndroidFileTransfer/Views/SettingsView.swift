@@ -37,7 +37,15 @@ struct SettingsView: View {
                 }
             }
 
-            Section("Clipboard Cache") {
+            Section("Clipboard & Cache") {
+                HStack {
+                    Text("Mac System Clipboard")
+                    Spacer()
+                    Button("Clear Mac Clipboard") {
+                        appState.clearMacClipboard()
+                    }
+                }
+
                 HStack {
                     Text("Staging Directory")
                     Spacer()
@@ -46,10 +54,19 @@ struct SettingsView: View {
                         appState.showBanner("Cleaned temporary clipboard staging files.")
                     }
                 }
+
+                HStack {
+                    Text("Thumbnail & Preview Cache")
+                    Spacer()
+                    Button("Clear Thumbnail Cache") {
+                        appState.thumbnailService.clearAllCaches()
+                        appState.showBanner("Cleared cached thumbnails and previews.")
+                    }
+                }
             }
         }
         .formStyle(.grouped)
-        .frame(width: 520, height: 240)
+        .frame(width: 520, height: 290)
     }
 
     private func chooseADBBinary() {

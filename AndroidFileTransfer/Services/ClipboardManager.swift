@@ -62,6 +62,12 @@ final class ClipboardManager {
         return urls.filter { FileManager.default.fileExists(atPath: $0.path) }
     }
 
+    /// Clears the macOS system clipboard (`NSPasteboard.general`) and resets any staged internal selection.
+    func clearMacClipboard() {
+        NSPasteboard.general.clearContents()
+        stagedClipboard = nil
+    }
+
     func cleanupOldStagingFolders(maxAgeSeconds: TimeInterval = 3600) {
         let fm = FileManager.default
         guard let entries = try? fm.contentsOfDirectory(

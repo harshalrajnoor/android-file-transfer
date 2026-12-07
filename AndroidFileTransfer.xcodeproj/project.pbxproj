@@ -20,10 +20,12 @@
 		531255D4AD86A3F9484A6799 /* ADBClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DDB13E99E92CD0490794D96 /* ADBClient.swift */; };
 		35C95A45D4393A6B86691EF0 /* TransferManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9C829305BEF40240DA1DF16 /* TransferManager.swift */; };
 		A02669D288F2403267EE3CC7 /* ClipboardManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBEC25E4FFD4FD502DC0ED5E /* ClipboardManager.swift */; };
+		A1B2C3D4E5F6012345678901 /* ThumbnailService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6012345678902 /* ThumbnailService.swift */; };
 		83080DE095A0202D5A3EE0D6 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD5C546981FA56338E7A3AE4 /* ContentView.swift */; };
 		ADD9B12F0008A7BE2D622782 /* SidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BC6D9A9EE343917720572AD /* SidebarView.swift */; };
 		301A338D69A91BD2DEC43D6C /* FileBrowserView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01E8767E460C352AC837A14A /* FileBrowserView.swift */; };
 		3ADEAD365E0B19F67ED30045 /* FileListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37FD84C3EAADF41933F2A1E5 /* FileListView.swift */; };
+		A1B2C3D4E5F6012345678903 /* FilePreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6012345678904 /* FilePreviewView.swift */; };
 		61CF4A4C05DB41D4237AFE66 /* BreadcrumbBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10A0ECF64DCA9848B3101D6 /* BreadcrumbBar.swift */; };
 		3436A5BD69E427B55446F3A1 /* TransferQueueView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0272A3971B6CCAF7353647C /* TransferQueueView.swift */; };
 		3DF0E39F0C78C4F0E6952554 /* WirelessConnectSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D9F8B7AE65056CFC2FADEB8 /* WirelessConnectSheet.swift */; };
@@ -60,10 +62,12 @@
 		2DDB13E99E92CD0490794D96 /* ADBClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ADBClient.swift; sourceTree = "<group>"; };
 		F9C829305BEF40240DA1DF16 /* TransferManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransferManager.swift; sourceTree = "<group>"; };
 		DBEC25E4FFD4FD502DC0ED5E /* ClipboardManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardManager.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6012345678902 /* ThumbnailService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThumbnailService.swift; sourceTree = "<group>"; };
 		AD5C546981FA56338E7A3AE4 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		2BC6D9A9EE343917720572AD /* SidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarView.swift; sourceTree = "<group>"; };
 		01E8767E460C352AC837A14A /* FileBrowserView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileBrowserView.swift; sourceTree = "<group>"; };
 		37FD84C3EAADF41933F2A1E5 /* FileListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileListView.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6012345678904 /* FilePreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilePreviewView.swift; sourceTree = "<group>"; };
 		C10A0ECF64DCA9848B3101D6 /* BreadcrumbBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreadcrumbBar.swift; sourceTree = "<group>"; };
 		B0272A3971B6CCAF7353647C /* TransferQueueView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransferQueueView.swift; sourceTree = "<group>"; };
 		4D9F8B7AE65056CFC2FADEB8 /* WirelessConnectSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WirelessConnectSheet.swift; sourceTree = "<group>"; };
@@ -151,6 +155,7 @@
 				2DDB13E99E92CD0490794D96 /* ADBClient.swift */,
 				F9C829305BEF40240DA1DF16 /* TransferManager.swift */,
 				DBEC25E4FFD4FD502DC0ED5E /* ClipboardManager.swift */,
+				A1B2C3D4E5F6012345678902 /* ThumbnailService.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -162,6 +167,7 @@
 				2BC6D9A9EE343917720572AD /* SidebarView.swift */,
 				01E8767E460C352AC837A14A /* FileBrowserView.swift */,
 				37FD84C3EAADF41933F2A1E5 /* FileListView.swift */,
+				A1B2C3D4E5F6012345678904 /* FilePreviewView.swift */,
 				C10A0ECF64DCA9848B3101D6 /* BreadcrumbBar.swift */,
 				B0272A3971B6CCAF7353647C /* TransferQueueView.swift */,
 				4D9F8B7AE65056CFC2FADEB8 /* WirelessConnectSheet.swift */,
@@ -290,10 +296,12 @@
 				531255D4AD86A3F9484A6799 /* ADBClient.swift in Sources */,
 				35C95A45D4393A6B86691EF0 /* TransferManager.swift in Sources */,
 				A02669D288F2403267EE3CC7 /* ClipboardManager.swift in Sources */,
+				A1B2C3D4E5F6012345678901 /* ThumbnailService.swift in Sources */,
 				83080DE095A0202D5A3EE0D6 /* ContentView.swift in Sources */,
 				ADD9B12F0008A7BE2D622782 /* SidebarView.swift in Sources */,
 				301A338D69A91BD2DEC43D6C /* FileBrowserView.swift in Sources */,
 				3ADEAD365E0B19F67ED30045 /* FileListView.swift in Sources */,
+				A1B2C3D4E5F6012345678903 /* FilePreviewView.swift in Sources */,
 				61CF4A4C05DB41D4237AFE66 /* BreadcrumbBar.swift in Sources */,
 				3436A5BD69E427B55446F3A1 /* TransferQueueView.swift in Sources */,
 				3DF0E39F0C78C4F0E6952554 /* WirelessConnectSheet.swift in Sources */,
